@@ -7,6 +7,8 @@
 "hal_lcd\stm32f1xx_it.o"
 "hal_lcd\stm32f1xx_hal_msp.o"
 "hal_lcd\lcd.o"
+"hal_lcd\key.o"
+"hal_lcd\timer.o"
 "hal_lcd\stm32f1xx_hal_gpio_ex.o"
 "hal_lcd\stm32f1xx_ll_fsmc.o"
 "hal_lcd\stm32f1xx_hal.o"

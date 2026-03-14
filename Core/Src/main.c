@@ -4,7 +4,6 @@
 #include "fsmc.h"
 #include "lcd.h"
 
-
 void SystemClock_Config(void);
 
 int main(void)
@@ -17,13 +16,26 @@ int main(void)
   MX_GPIO_Init();
   MX_FSMC_Init();
   MX_USART1_UART_Init();
-    
+  
   LCD_Init();
-  //LCD_WritePixels(RGB_Blue);//RGB BGR 
-  LCD_Image();
+  //LCD_SetAreaDisplay( 0xFF,0x1FF );// 只写部分区域
+  //LCD_WritePixels(RGB_Blue);//RGB BGR
+  LCD_WritePixels(0x0);//RGB BGR
+  //LCD_Image();
+  //LCD_SetRowColumnAdd( 0x20,0xFF,0x20,0xFF,RGB_Red  );
+//    LCD_DrawRowLine(0x20,0x20,0xFF,RGB_Red);
+//    LCD_DrawColumnLine(0x20,0x20,0xFF,RGB_Red);
+    LCD_DrawRowLine(0x20,0x20,0xFF,RGB_Red);
+    LCD_DrawColumnLine(0x20,0x20,0xFF,RGB_Red);
+//    
+//    LCD_DrawLine(0x10,0x10,0xFF,0xFF,RGB_Red);
+//    
+//    LCD_DrawLine(0x00,0x00,0xC8,0x64,RGB_Green);
     
+    LCD_ShowChar( 0x50,0x50,'3',16,RGB_Red);
+    LCD_ShowChar( 0x80,0x50,'8',32,RGB_Red);
     
-    
+   // LCD_ShowStr( 0x80,0x100,"23456",32,RGB_Red);
   while (1)
   {
     

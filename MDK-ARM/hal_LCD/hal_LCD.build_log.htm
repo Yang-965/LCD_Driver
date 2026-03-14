@@ -21,17 +21,44 @@ Target DLL:      Segger\JL2CM3.dll V2.99.38.0
 Dialog DLL:      TCM.DLL V1.48.0.0
  
 <h2>Project:</h2>
-D:\STM32_Template\zet6\hal_LCD\MDK-ARM\hal_LCD.uvprojx
-Project File Date:  07/29/2025
+D:\STM32_Template\zet6\7.hal_LCD\MDK-ARM\hal_LCD.uvprojx
+Project File Date:  03/13/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 7 (build 960)', folder: 'C:\Keil_v5\ARM\ARMCC\Bin'
 Build target 'hal_LCD'
+compiling main.c...
+../Core/Src/main.c(28): warning:  #223-D: function "LCD_DrawRowLine" declared implicitly
+      LCD_DrawRowLine(0x20,0x20,0xFF,RGB_Red);
+../Core/Src/main.c(29): warning:  #223-D: function "LCD_DrawColumnLine" declared implicitly
+      LCD_DrawColumnLine(0x20,0x20,0xFF,RGB_Red);
+../Core/Src/main.c(35): warning:  #223-D: function "LCD_ShowChar" declared implicitly
+      LCD_ShowChar( 0x50,0x50,'3',16,RGB_Red);
+../Core/Src/main.c: 3 warnings, 0 errors
 compiling lcd.c...
+..\Core\Src\lcd.c(113): warning:  #177-D: variable "s_len"  was declared but never referenced
+      uint16_t s_len = height, i = 0,s_x = x,s_y = y;
+..\Core\Src\lcd.c(113): warning:  #177-D: variable "s_x"  was declared but never referenced
+      uint16_t s_len = height, i = 0,s_x = x,s_y = y;
+..\Core\Src\lcd.c(113): warning:  #177-D: variable "s_y"  was declared but never referenced
+      uint16_t s_len = height, i = 0,s_x = x,s_y = y;
+..\Core\Src\lcd.c(124): warning:  #177-D: variable "s_len"  was declared but never referenced
+      uint16_t s_len = width, i = 0,s_x = x,s_y = y;
+..\Core\Src\lcd.c(124): warning:  #177-D: variable "s_x"  was declared but never referenced
+      uint16_t s_len = width, i = 0,s_x = x,s_y = y;
+..\Core\Src\lcd.c(124): warning:  #177-D: variable "s_y"  was declared but never referenced
+      uint16_t s_len = width, i = 0,s_x = x,s_y = y;
+..\Core\Src\lcd.c(199): warning:  #177-D: variable "x2"  was declared but never referenced
+      uint8_t i = 0,j= 0,x2 = x,y2 = y,temp = 0,*pdata = 0,count = 0;
+..\Core\Src\lcd.c(199): warning:  #177-D: variable "y2"  was declared but never referenced
+      uint8_t i = 0,j= 0,x2 = x,y2 = y,temp = 0,*pdata = 0,count = 0;
+..\Core\Src\lcd.c(199): warning:  #177-D: variable "count"  was declared but never referenced
+      uint8_t i = 0,j= 0,x2 = x,y2 = y,temp = 0,*pdata = 0,count = 0;
+..\Core\Src\lcd.c: 9 warnings, 0 errors
 linking...
-Program Size: Code=7044 RO-data=307588 RW-data=24 ZI-data=1776  
+Program Size: Code=7928 RO-data=318608 RW-data=24 ZI-data=1848  
 FromELF: creating hex file...
-"hal_LCD\hal_LCD.axf" - 0 Error(s), 0 Warning(s).
+"hal_LCD\hal_LCD.axf" - 0 Error(s), 12 Warning(s).
 
 <h2>Software Packages used:</h2>
 
