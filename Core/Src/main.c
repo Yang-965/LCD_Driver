@@ -35,7 +35,7 @@ int main(void)
     LCD_ShowChar( 0x50,0x50,'3',16,RGB_Red);
     LCD_ShowChar( 0x80,0x50,'8',32,RGB_Red);
     
-   // LCD_ShowStr( 0x80,0x100,"23456",32,RGB_Red);
+    LCD_ShowStr( 0x80,0x100,"23456",32,RGB_Red);
   while (1)
   {
     

@@ -194,6 +194,8 @@ void LCD_DrawCircle( uint16_t x1,uint16_t y1,uint16_t radius,uint16_t color )
 //如果size为12，则需要处理12组这种数据
 
 /*--------------------------------------------------------------------------*/
+//0x2C命令行，直接写数据，自动会按一行来写，
+
 void LCD_ShowChar( uint16_t x,uint16_t y,uint16_t data,uint16_t height,uint16_t color )
 {
     uint8_t i = 0,j= 0,x2 = x,y2 = y,temp = 0,*pdata = 0,count = 0;
@@ -211,6 +213,7 @@ void LCD_ShowChar( uint16_t x,uint16_t y,uint16_t data,uint16_t height,uint16_t 
   
     LCD_SetArea(x,y,height /2,height);
     LCD_SendCmd(0x2C);
+#if 0
     for(j=0;j< height;j++)
     {//x轴
         temp =  pdata[j];
@@ -223,6 +226,22 @@ void LCD_ShowChar( uint16_t x,uint16_t y,uint16_t data,uint16_t height,uint16_t 
             temp >>=1;
         }
     } 
+#endif
+    for(j=0;j< height *( height /16 );j++)
+    {//x轴
+        temp =  pdata[j];
+        
+        for(i=0;i< 8;i++)
+        {//y轴8个灯写入  
+            if( temp & ( 0x01 ) )
+                LCD_SendData( color ); 
+            else
+                LCD_SendData( 0x0 ); 
+            temp >>=1;
+        }
+    } 
+    
+  
 }
 
 
@@ -263,17 +282,17 @@ void LCD_ShowChar( uint16_t x,uint16_t y,uint16_t data,uint16_t height,uint16_t 
 //    } 
 //}
   
-void LCD_ShowStr( uint16_t x,uint16_t y,uint8_t *str,uint16_t size,uint16_t color )
+void LCD_ShowStr( uint16_t x,uint16_t y,uint8_t *str,uint16_t height,uint16_t color )
 {
   
     while( *str != '\0')
     {
-        LCD_ShowChar(x,y,*str++,size,color);
-        y += size/2;
+        LCD_ShowChar(x,y,*str++,height,color);
+        y += height/2;
         if( y >=320 )
         {
             y = 0;
-            x += size;
+            x += height;
         }
     }
     
